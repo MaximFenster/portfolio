@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <meta content="Research and engineering projects by Maxim Fenster. RSI 2027 application supplement." name="description"/>
+  <title>
+   Maxim Fenster | RSI 2027 Research Portfolio
+  </title>
+  <style>
+   * { box-sizing: border-box; }
+html { color-scheme: light; }
+body { margin: 0; background: #fff; color: #222; font: 16px/1.55 Arial, Helvetica, sans-serif; }
+.wrap { max-width: 800px; margin: 0 auto; padding: 0 26px; }
+a { color: #174b83; text-underline-offset: 2px; }
+a:focus-visible { outline: 2px solid #174b83; outline-offset: 3px; }
+h1, h2, h3, h4 { color: #202020; line-height: 1.3; }
+h1 { font: 400 37px/1.15 Georgia, 'Times New Roman', serif; margin: 0 0 7px; }
+h2 { font: 400 26px/1.3 Georgia, 'Times New Roman', serif; margin: 0 0 14px; padding-bottom: 7px; border-bottom: 1px solid #aaa; }
+h3 { font-size: 19px; margin: 0 0 4px; }
+h4 { font-size: 15px; margin: 18px 0 3px; }
+p { margin: 0 0 12px; }
+.hero { padding: 36px 0 25px; }
+.subtitle { color: #555; font-size: 15px; margin-bottom: 15px; }
+.intro { margin: 17px 0 12px; }
+.fields { font-size: 14px; margin-top: 14px; }
+.fields p { margin-bottom: 4px; }
+.nav { font-size: 14px; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.section { margin: 0 0 32px; scroll-margin-top: 16px; }
+.section-head p { margin-bottom: 19px; }
+.study, .project { margin: 0 0 28px; }
+.study + .study, .project + .project { border-top: 1px solid #ddd; padding-top: 22px; }
+.kicker { color: #666; font-size: 13px; margin: 0 0 10px; }
+.question { font-style: italic; margin: 12px 0; }
+.detail p { margin-bottom: 10px; }
+.results { margin: 18px 0; }
+.results h4 { margin-bottom: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0 10px; }
+th, td { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid #d5d5d5; vertical-align: top; }
+th { font-weight: 600; border-bottom-color: #999; }
+th:last-child, td:last-child { text-align: right; white-space: nowrap; padding-right: 0; }
+.note, figcaption { font-size: 13px; color: #555; }
+.prep article { margin-bottom: 18px; }
+.footer { border-top: 1px solid #aaa; padding-top: 14px; padding-bottom: 25px; font-size: 13px; color: #555; }
+.project-image { display: block; max-width: 100%; height: auto; margin: 16px auto 5px; }
+figure { margin: 20px 0; }
+@media (max-width: 550px) { .wrap { padding: 0 18px; } .hero { padding-top: 24px; } h1 { font-size: 32px; } h2 { font-size: 23px; } h3 { font-size: 18px; } }
+@media print { .nav { display: none; } .wrap { max-width: none; padding: 0; } .hero { padding-top: 0; } h2, h3, h4 { break-after: avoid; } table, figure { break-inside: avoid; } }
+  </style>
+ </head>
+ <body>
+  <main class="wrap" id="top">
+   <section aria-labelledby="name" class="hero">
+    <h1 id="name">
+     Maxim Fenster
+    </h1>
+    <p class="subtitle">
+     Research and engineering portfolio for my 2027 RSI application
+    </p>
+    <p class="intro">
+     I am a junior at Los Altos High School. I am interested in spacecraft dynamics and robotics, particularly the mechanical design and control of systems operating under difficult real-world conditions.
+    </p>
+    <div class="fields">
+     <p>
+      <strong>
+       Research interests:
+      </strong>
+      Aeronautical / Astronautical Engineering; Robotics / Mechatronics
+     </p>
+     <p>
+      Los Altos High School, Class of 2028
+     </p>
+    </div>
+    <nav aria-label="Portfolio navigation" class="nav">
+     <a href="#research">
+      Research
+     </a>
+     <a href="#engineering">
+      Engineering projects
+     </a>
+     <a href="#preparation">
+      Academic background
+     </a>
+    </nav>
+   </section>
+   <section aria-labelledby="research-heading" class="section" id="research">
+    <div class="section-head">
+     <h2 id="research-heading">
+      Research
+     </h2>
+    </div>
+    <article class="study">
+     <h3>
+      Aerodynamic reaction-wheel unloading in very low Earth orbit
+     </h3>
+     <div class="kicker">
+      2026 to present
+     </div>
+     <p>
+      My research looks at whether atmospheric drag in very low Earth orbit (VLEO) can be used to unload spacecraft reaction wheels. Moving the center of mass relative to the aerodynamic center of pressure produces a torque that can be used to reduce stored wheel momentum.
+     </p>
+     <div class="study-grid">
+      <div class="detail">
+       <p>
+        I wrote a Python simulation of spacecraft attitude and reaction-wheel dynamics, using NRLMSIS for atmospheric density and a feedback controller to command the position of the internal masses.
+       </p>
+      </div>
+      <div class="detail">
+       <p>
+        I ran simulations at different altitudes and controller gains to measure unloading time, pointing error and actuator requirements.
+       </p>
+      </div>
+     </div>
+     <div class="results">
+      <h4>
+       Simulation results
+      </h4>
+      <table aria-label="Selected simulation results">
+       <thead>
+        <tr>
+         <th>
+          Quantity
+         </th>
+         <th>
+          Result
+         </th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>
+          Time to sustained 90% unloading at 200 km
+         </td>
+         <td>
+          56.5 min
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Time to sustained 90% unloading at 250 km
+         </td>
+         <td>
+          91.1 min
+         </td>
+        </tr>
+        <tr>
+         <td>
+          Peak pointing error at 200 km
+         </td>
+         <td>
+          0.0195&deg;
+         </td>
+        </tr>
+       </tbody>
+      </table>
+      <p class="note">
+       Full-attitude simulations with a momentum feedback gain of 1/480 s⁻&sup1;. Neither case met the actuator travel, speed or acceleration limits in the model. No hardware tests have been conducted.
+      </p>
+     </div>
+     <!-- Add original momentum-unloading plots, pointing-error plots, and captions here. -->
+     <div class="detail">
+      <p>
+       The required actuator motion was a problem in these simulations. I am now investigating the design of the mass-shifting mechanism itself.
+      </p>
+     </div>
+    </article>
+    <article class="study">
+     <h3>
+      TRIM (Torque-neutral Redistribution of Mass)
+     </h3>
+     <div class="kicker">
+      In development
+     </div>
+     <p>
+      I am designing a four-mass mechanism that moves the center of mass along two axes while minimizing changes to the inertia tensor and disturbances caused by moving parts. I want to find out whether this can perform better than two conventional linear actuators.
+     </p>
+     <div class="study-grid">
+      <div class="detail">
+       <p>
+        So far, I have derived relationships between the mass positions, center of mass and inertia tensor. I have also simulated mass trajectories and started working on a crank-and-slider transmission.
+       </p>
+      </div>
+      <div class="detail">
+       <p>
+        I am currently working out which inertia terms can be kept constant over the mechanism's range of motion and how to account for the mass of the transmission components.
+       </p>
+      </div>
+      <div class="detail">
+       <p>
+        I plan to build both mechanisms and measure the rotation they induce while following the same center-of-mass trajectories on a low-friction test surface. The design has not yet been tested on hardware.
+       </p>
+      </div>
+     </div>
+     <!-- Add original derivation excerpts, mass-trajectory plots, and preliminary CAD here. -->
+    </article>
+   </section>
+   <section aria-labelledby="engineering-heading" class="section" id="engineering">
+    <div class="section-head">
+     <h2 id="engineering-heading">
+      Engineering projects
+     </h2>
+    </div>
+    <div class="projects">
+     <article class="project">
+      <h3>
+       Automated motor-stator winding
+      </h3>
+      <div class="kicker">
+       Evodyne internship
+      </div>
+      <p>
+       I worked on EvoWinder, a motor-stator winding machine based on a modified 3D printer. I developed and tuned the motion sequences used to wind the stator and successfully wound a complete phase using a 45-turn configuration.
+      </p>
+      <!-- Add only employer-approved images and material here. -->
+     </article>
+     <article class="project">
+      <h3>
+       Large-format CNC pen plotter
+      </h3>
+      <div class="kicker">
+       Personal project
+      </div>
+      <p>
+       I designed and built a CNC pen plotter with a drawing area of approximately 325 &times; 450 mm. It uses stepper motors, custom mechanical parts, GRBL and a Raspberry Pi. I have used it to draw geographic maps and mathematical plots, and am currently making mechanical improvements.
+      </p>
+      <!-- Add original plotter and drawing photographs here. -->
+     </article>
+     <article class="project">
+      <h3>
+       Robotic arm actuator design
+      </h3>
+      <div class="kicker">
+       Personal project, in development
+      </div>
+      <p>
+       I am designing actuators for a robotic arm using brushless motors and custom gear reductions. For the shoulder joint, my design target is 30 N, m of continuous torque. I am currently evaluating gearbox layouts and have not yet measured the output torque.
+      </p>
+      <!-- Add original actuator CAD and prototype photographs here. -->
+     </article>
+     <article class="project">
+      <h3>
+       Unmanned aerial systems
+      </h3>
+      <div class="kicker">
+       MIT Beaver Works Summer Institute, July 2026
+      </div>
+      <p>
+       I attended the on-site UAV Neo course at BWSI, where I worked with other students on autonomous aerial systems.
+      </p>
+      <!-- Add original or approved course project materials here. -->
+     </article>
+    </div>
+   </section>
+   <section aria-labelledby="prep-heading" class="section" id="preparation">
+    <div class="section-head">
+     <h2 id="prep-heading">
+      Academic background
+     </h2>
+    </div>
+    <div class="prep">
+     <article>
+      <h3>
+       Mathematics, physics &amp; computer science
+      </h3>
+      <div class="kicker">
+       Los Altos High School, Class of 2028
+      </div>
+      <p>
+       AP Calculus BC and AP Computer Science A (scores of 5); current coursework includes AP Physics C: Mechanics and independent research.
+      </p>
+     </article>
+     <article>
+      <h3>
+       Multivariable calculus
+      </h3>
+      <div class="kicker">
+       Foothill College, Fall 2026
+      </div>
+      <p>
+       Dual-enrollment multivariable calculus (Math 53).
+      </p>
+     </article>
+    </div>
+   </section>
+  </main>
+  <footer class="wrap footer">
+   Updated December 2026
+  </footer>
+ </body>
+</html>
