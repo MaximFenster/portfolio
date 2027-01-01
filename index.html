@@ -70,6 +70,15 @@ figure { margin: 20px 0; }
 .actuator-gallery .actuator-demo { grid-column: 1 / -1; max-width: 330px; margin-inline: auto; }
 @media (max-width: 490px) { .actuator-gallery { grid-template-columns: 1fr; } }
 @media print { .actuator-gallery .actuator-demo { display: none; } }
+
+.trim-notes { border: 1px solid #d5d5d5; border-radius: 3px; padding: 10px 13px; margin: 16px 0 0; font-size: 13px; }
+.trim-notes summary { cursor: pointer; font-weight: 600; color: #174b83; }
+.trim-notes p { margin: 9px 0 12px; }
+.trim-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.trim-grid figure { margin: 0; }
+.trim-grid img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: contain; border: 1px solid #ddd; border-radius: 2px; margin-bottom: 4px; }
+.trim-grid figcaption { font-size: 12px; line-height: 1.35; }
+@media (max-width: 550px) { .trim-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   </style>
  </head>
  <body>
@@ -215,7 +224,41 @@ figure { margin: 20px 0; }
        </p>
       </div>
      </div>
-     <!-- Add original derivation excerpts, mass-trajectory plots, and preliminary CAD here. -->
+     <details class="trim-notes">
+      <summary>Optional: handwritten derivations (7 pages)</summary>
+      <p class="note">These are supplementary working notes for an idealized planar four-mass model. Reading the derivations is not necessary to understand the project. Select any thumbnail to view the original at full size.</p>
+      <div class="trim-grid">
+       <figure>
+        <a href="assets/trim/01-center-of-mass.webp"><img src="assets/trim/01-center-of-mass.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Center of mass and inertia"/></a>
+        <figcaption>Center of mass and inertia</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/02-inertia-tensor.webp"><img src="assets/trim/02-inertia-tensor.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Inertia tensor constraints"/></a>
+        <figcaption>Inertia tensor constraints</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/03-angular-momentum.webp"><img src="assets/trim/03-angular-momentum.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Internal angular momentum"/></a>
+        <figcaption>Internal angular momentum</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/04-kinematic-constraints.webp"><img src="assets/trim/04-kinematic-constraints.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Governing kinematic constraints"/></a>
+        <figcaption>Governing kinematic constraints</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/05-mass-trajectories.webp"><img src="assets/trim/05-mass-trajectories.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Derivation of mass trajectories"/></a>
+        <figcaption>Derivation of mass trajectories</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/06-analytical-solution.webp"><img src="assets/trim/06-analytical-solution.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Analytical solution"/></a>
+        <figcaption>Analytical solution</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/07-explicit-positions.webp"><img src="assets/trim/07-explicit-positions.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Explicit mass positions"/></a>
+        <figcaption>Explicit mass positions</figcaption>
+       </figure>
+      </div>
+     </details>
+     <!-- Add original mass-trajectory plots and preliminary CAD here. -->
     </article>
    </section>
    <section aria-labelledby="engineering-heading" class="section" id="engineering">
@@ -278,6 +321,15 @@ figure { margin: 20px 0; }
       <div class="kicker">Personal project, prototype tested · 2026</div>
       <p>My geared brushless actuator prototype uses a 3D-printed housing, two brushless motors, an internal ring gear and bearing-supported output. I also assembled a prototype leg linkage with two geared actuators mounted at its base.</p>
       <p>The photographs show the mechanical assembly, and the video documents a single-actuator bench demonstration. The leg is a prototype; the video is not a walking demonstration or a torque measurement.</p>
+      <table aria-label="Prototype actuator specifications">
+       <tbody>
+        <tr><td>Motors</td><td>2 &times; 5010 BLDC</td></tr>
+        <tr><td>Gear reduction</td><td>32:1</td></tr>
+        <tr><td>Assembled actuator mass</td><td>682 g</td></tr>
+        <tr><td>Preliminary near-stall torque</td><td>Approx. 4.85 N&middot;m</td></tr>
+       </tbody>
+      </table>
+      <p class="note">The torque value is a preliminary near-stall estimate, not a continuous torque rating. Continuous torque has not been validated.</p>
       <div class="actuator-gallery">
        <figure>
         <a href="assets/actuator/dual-motor.webp"><img src="assets/actuator/dual-motor.webp" width="1536" height="2048" loading="lazy" alt="Open blue actuator housing with two brushless motors, ring gear and central bearing"/></a>
@@ -292,18 +344,6 @@ figure { margin: 20px 0; }
         <figcaption>Bench test of the actuator showing output rotation and the internal motor assembly (12-second excerpt, muted).</figcaption>
        </figure>
       </div>
-     </article>
-     <article class="project">
-      <h3>
-       Robotic arm actuator design
-      </h3>
-      <div class="kicker">
-       Personal project, in development
-      </div>
-      <p>
-       I am designing actuators for a robotic arm using brushless motors and custom gear reductions. For the shoulder joint, my design target is 30 N, m of continuous torque. I am currently evaluating gearbox layouts and have not yet measured the output torque.
-      </p>
-      <!-- Add original actuator CAD and prototype photographs here. -->
      </article>
      <article class="project">
       <h3>
