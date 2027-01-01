@@ -46,6 +46,15 @@ th:last-child, td:last-child { text-align: right; white-space: nowrap; padding-r
 figure { margin: 20px 0; }
 @media (max-width: 550px) { .wrap { padding: 0 18px; } .hero { padding-top: 24px; } h1 { font-size: 32px; } h2 { font-size: 23px; } h3 { font-size: 18px; } }
 @media print { .nav { display: none; } .wrap { max-width: none; padding: 0; } .hero { padding-top: 0; } h2, h3, h4 { break-after: avoid; } table, figure { break-inside: avoid; } }
+
+.plotter-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 18px 0 6px; }
+.plotter-gallery figure { margin: 0; }
+.plotter-gallery .wide { grid-column: 1 / -1; }
+.plotter-gallery img, .plotter-gallery video { display: block; width: 100%; height: auto; margin: 0 0 6px; border: 1px solid #ddd; border-radius: 3px; }
+.plotter-gallery .demo video { max-height: 470px; width: auto; max-width: 100%; margin: 0 auto 6px; background: #111; }
+.plotter-gallery figcaption { line-height: 1.45; }
+@media (max-width: 490px) { .plotter-gallery { grid-template-columns: 1fr; } }
+@media print { .plotter-gallery .demo { display: none; } }
   </style>
  </head>
  <body>
@@ -221,9 +230,33 @@ figure { margin: 20px 0; }
        Personal project
       </div>
       <p>
-       I designed and built a CNC pen plotter with a drawing area of approximately 325 &times; 450 mm. It uses stepper motors, custom mechanical parts, GRBL and a Raspberry Pi. I have used it to draw geographic maps and mathematical plots, and am currently making mechanical improvements.
+       I designed and built a CNC pen plotter with a drawing area of approximately 325 &times; 450 mm. It uses stepper motors, custom mechanical parts, GRBL and a Raspberry Pi. The machine is functional and I have used it to draw geographic maps, contour drawings, and mathematical plots.
       </p>
-      <!-- Add original plotter and drawing photographs here. -->
+      <div class="plotter-gallery" aria-label="Photographs and demonstration of the CNC pen plotter">
+       <figure class="wide">
+        <a href="assets/plotter/machine.webp"><img src="assets/plotter/machine.webp" loading="lazy" width="2048" height="1537" alt="Assembled CNC pen plotter with a large wireframe mathematical surface drawn on paper"/></a>
+        <figcaption>The assembled plotter with a wireframe surface drawing. The machine uses a belt-driven XY gantry, aluminum extrusion frame, and custom 3D-printed components.</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/plotter/carriage.webp"><img src="assets/plotter/carriage.webp" loading="lazy" width="1536" height="2048" alt="Close-up of the custom pen carriage and belt-driven mechanism"/></a>
+        <figcaption>Close-up of the custom carriage, pen-lift assembly and belt drive.</figcaption>
+       </figure>
+       <figure class="demo">
+        <video controls playsinline preload="metadata" aria-label="Silent video demonstration of the plotter tracing a world map">
+         <source src="assets/plotter/world-map-demo.mp4" type="video/mp4"/>
+         <a href="assets/plotter/world-map-demo.mp4">View the demonstration</a>.
+        </video>
+        <figcaption>Demonstration excerpt: the plotter tracing geographic outlines on paper (11 seconds, no audio).</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/plotter/world-maps.webp"><img src="assets/plotter/world-maps.webp" loading="lazy" width="1536" height="2048" alt="Two completed world map plots in green and blue ink with hatched continents"/></a>
+        <figcaption>Two completed world-map plots in different inks, with geographic outlines, grid lines and diagonal hatching.</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/plotter/tahoe.webp"><img src="assets/plotter/tahoe.webp" loading="lazy" width="1536" height="2048" alt="Completed Lake Tahoe contour drawing with closely spaced lines and labels"/></a>
+        <figcaption>Lake Tahoe contour drawing, illustrating the ability to follow dense, complex paths.</figcaption>
+       </figure>
+      </div>
      </article>
      <article class="project">
       <h3>
