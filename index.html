@@ -63,6 +63,13 @@ figure { margin: 20px 0; }
 .drone-clips video { display: block; width: 100%; aspect-ratio: 9/16; background: #111; border-radius: 3px; margin-bottom: 6px; }
 @media (max-width: 550px) { .drone-clips { grid-template-columns: 1fr; } .drone-clips video { max-height: 420px; width: auto; max-width: 100%; margin-inline: auto; } }
 @media print { .drone-clips { display: none; } }
+
+.actuator-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 18px 0 6px; }
+.actuator-gallery figure { margin: 0; }
+.actuator-gallery img, .actuator-gallery video { display: block; width: 100%; height: auto; border: 1px solid #ddd; border-radius: 3px; margin: 0 0 6px; }
+.actuator-gallery .actuator-demo { grid-column: 1 / -1; max-width: 330px; margin-inline: auto; }
+@media (max-width: 490px) { .actuator-gallery { grid-template-columns: 1fr; } }
+@media print { .actuator-gallery .actuator-demo { display: none; } }
   </style>
  </head>
  <body>
@@ -263,6 +270,26 @@ figure { margin: 20px 0; }
        <figure>
         <a href="assets/plotter/tahoe.webp"><img src="assets/plotter/tahoe.webp" loading="lazy" width="1536" height="2048" alt="Completed Lake Tahoe contour drawing with closely spaced lines and labels"/></a>
         <figcaption>Lake Tahoe contour drawing, illustrating the ability to follow dense, complex paths.</figcaption>
+       </figure>
+      </div>
+     </article>
+     <article class="project">
+      <h3>Quadruped actuator and five-bar leg prototype</h3>
+      <div class="kicker">Personal project, prototype tested · 2026</div>
+      <p>My geared brushless actuator prototype uses a 3D-printed housing, two brushless motors, an internal ring gear and bearing-supported output. I also assembled a prototype leg linkage with two geared actuators mounted at its base.</p>
+      <p>The photographs show the mechanical assembly, and the video documents a single-actuator bench demonstration. The leg is a prototype; the video is not a walking demonstration or a torque measurement.</p>
+      <div class="actuator-gallery">
+       <figure>
+        <a href="assets/actuator/dual-motor.webp"><img src="assets/actuator/dual-motor.webp" width="1536" height="2048" loading="lazy" alt="Open blue actuator housing with two brushless motors, ring gear and central bearing"/></a>
+        <figcaption>Dual-motor actuator during assembly: the two BLDC motors, printed internal ring gear and central bearing are visible.</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/actuator/five-bar-leg.webp"><img src="assets/actuator/five-bar-leg.webp" width="1536" height="2048" loading="lazy" alt="Two geared actuators connected to a green five-bar robot leg linkage"/></a>
+        <figcaption>Assembled five-bar leg prototype, with two geared base actuators and bearing-supported linkage joints.</figcaption>
+       </figure>
+       <figure class="actuator-demo">
+        <video controls playsinline preload="metadata" aria-label="Bench demonstration of actuator output movement"><source src="assets/actuator/bench-test.mp4" type="video/mp4"/> <a href="assets/actuator/bench-test.mp4">View bench test</a>.</video>
+        <figcaption>Bench test of the actuator showing output rotation and the internal motor assembly (12-second excerpt, muted).</figcaption>
        </figure>
       </div>
      </article>
