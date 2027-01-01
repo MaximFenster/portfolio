@@ -55,6 +55,14 @@ figure { margin: 20px 0; }
 .plotter-gallery figcaption { line-height: 1.45; }
 @media (max-width: 490px) { .plotter-gallery { grid-template-columns: 1fr; } }
 @media print { .plotter-gallery .demo { display: none; } }
+
+.drone-hardware { max-width: 480px; margin: 18px auto; }
+.drone-hardware img { display: block; width: 100%; height: auto; border: 1px solid #ddd; border-radius: 3px; margin: 0 0 6px; }
+.drone-clips { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin: 14px 0 0; }
+.drone-clips figure { margin: 0; }
+.drone-clips video { display: block; width: 100%; aspect-ratio: 9/16; background: #111; border-radius: 3px; margin-bottom: 6px; }
+@media (max-width: 550px) { .drone-clips { grid-template-columns: 1fr; } .drone-clips video { max-height: 420px; width: auto; max-width: 100%; margin-inline: auto; } }
+@media print { .drone-clips { display: none; } }
   </style>
  </head>
  <body>
@@ -280,7 +288,26 @@ figure { margin: 20px 0; }
       <p>
        I attended the on-site UAV Neo course at BWSI, where I worked with other students on autonomous aerial systems.
       </p>
-      <!-- Add original or approved course project materials here. -->
+      <figure class="drone-hardware">
+       <a href="assets/bwsi/uav-hardware.webp"><img src="assets/bwsi/uav-hardware.webp" width="1536" height="2048" loading="lazy" alt="Quadrotor with carbon-fiber arms and a forward-facing camera, beside a laptop in the indoor flight lab"/></a>
+       <figcaption>Our team’s UAV hardware next to the indoor flight-test area at MIT, with the onboard electronics and forward-facing camera visible.</figcaption>
+      </figure>
+      <h4>Indoor flight test</h4>
+      <p class="note">Three short excerpts from the same flight-test recording, showing the aircraft lifting off, maneuvering, and descending. The clips are muted for web playback.</p>
+      <div class="drone-clips">
+       <figure>
+        <video controls playsinline preload="metadata" aria-label="UAV takeoff and low-altitude flight"><source src="assets/bwsi/takeoff.mp4" type="video/mp4"/> <a href="assets/bwsi/takeoff.mp4">View takeoff</a>.</video>
+        <figcaption>Lift-off and hover (8 s).</figcaption>
+       </figure>
+       <figure>
+        <video controls playsinline preload="metadata" aria-label="UAV maneuvering across the indoor enclosure"><source src="assets/bwsi/translation.mp4" type="video/mp4"/> <a href="assets/bwsi/translation.mp4">View maneuvering</a>.</video>
+        <figcaption>Flight across the enclosure (7 s).</figcaption>
+       </figure>
+       <figure>
+        <video controls playsinline preload="metadata" aria-label="UAV descending toward the floor"><source src="assets/bwsi/descent.mp4" type="video/mp4"/> <a href="assets/bwsi/descent.mp4">View descent</a>.</video>
+        <figcaption>Descent toward the floor (9 s).</figcaption>
+       </figure>
+      </div>
      </article>
     </div>
    </section>
