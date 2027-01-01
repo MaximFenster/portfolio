@@ -71,6 +71,14 @@ figure { margin: 20px 0; }
 @media (max-width: 490px) { .actuator-gallery { grid-template-columns: 1fr; } }
 @media print { .actuator-gallery .actuator-demo { display: none; } }
 
+.trim-notes { border: 1px solid #d5d5d5; border-radius: 3px; padding: 10px 13px; margin: 16px 0 0; font-size: 13px; }
+.trim-notes summary { cursor: pointer; font-weight: 600; color: #174b83; }
+.trim-notes p { margin: 9px 0 12px; }
+.trim-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.trim-grid figure { margin: 0; }
+.trim-grid img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: contain; border: 1px solid #ddd; border-radius: 2px; margin-bottom: 4px; }
+.trim-grid figcaption { font-size: 12px; line-height: 1.35; }
+@media (max-width: 550px) { .trim-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   </style>
  </head>
  <body>
@@ -96,14 +104,6 @@ figure { margin: 20px 0; }
       Los Altos High School, Class of 2028
      </p>
     </div>
-    <nav aria-label="Portfolio navigation" class="nav">
-     <a href="#engineering">
-      Engineering projects
-     </a>
-     <a href="#preparation">
-      Academic background
-     </a>
-    </nav>
    </section>
    <section aria-labelledby="engineering-heading" class="section" id="engineering">
     <div class="section-head">
@@ -246,36 +246,41 @@ figure { margin: 20px 0; }
      </article>
     </div>
    </section>
-   <section aria-labelledby="prep-heading" class="section" id="preparation">
-    <div class="section-head">
-     <h2 id="prep-heading">
-      Academic background
-     </h2>
-    </div>
-    <div class="prep">
-     <article>
-      <h3>
-       Mathematics, physics &amp; computer science
-      </h3>
-      <div class="kicker">
-       Los Altos High School, Class of 2028
+   <section class="section" aria-label="Optional supplementary material">
+     <details class="trim-notes">
+      <summary>Optional: TRIM handwritten derivations (7 pages)</summary>
+      <p class="note">Supplementary working notes for Torque-neutral Redistribution of Mass (TRIM), an idealized planar four-mass model. These derivations are optional and are not necessary to review the maker portfolio. Select any thumbnail to view the original at full size.</p>
+      <div class="trim-grid">
+       <figure>
+        <a href="assets/trim/01-center-of-mass.webp"><img src="assets/trim/01-center-of-mass.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Center of mass and inertia"/></a>
+        <figcaption>Center of mass and inertia</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/02-inertia-tensor.webp"><img src="assets/trim/02-inertia-tensor.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Inertia tensor constraints"/></a>
+        <figcaption>Inertia tensor constraints</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/03-angular-momentum.webp"><img src="assets/trim/03-angular-momentum.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Internal angular momentum"/></a>
+        <figcaption>Internal angular momentum</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/04-kinematic-constraints.webp"><img src="assets/trim/04-kinematic-constraints.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Governing kinematic constraints"/></a>
+        <figcaption>Governing kinematic constraints</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/05-mass-trajectories.webp"><img src="assets/trim/05-mass-trajectories.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Derivation of mass trajectories"/></a>
+        <figcaption>Derivation of mass trajectories</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/06-analytical-solution.webp"><img src="assets/trim/06-analytical-solution.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Analytical solution"/></a>
+        <figcaption>Analytical solution</figcaption>
+       </figure>
+       <figure>
+        <a href="assets/trim/07-explicit-positions.webp"><img src="assets/trim/07-explicit-positions.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Explicit mass positions"/></a>
+        <figcaption>Explicit mass positions</figcaption>
+       </figure>
       </div>
-      <p>
-       AP Calculus BC and AP Computer Science A (scores of 5); current coursework includes AP Physics C: Mechanics and independent research.
-      </p>
-     </article>
-     <article>
-      <h3>
-       Multivariable calculus
-      </h3>
-      <div class="kicker">
-       Foothill College, Fall 2026
-      </div>
-      <p>
-       Dual-enrollment multivariable calculus (Math 53).
-      </p>
-     </article>
-    </div>
+     </details>
    </section>
   </main>
   <footer class="wrap footer">
