@@ -3,9 +3,9 @@
  <head>
   <meta charset="utf-8"/>
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
-  <meta content="Research and engineering projects by Maxim Fenster. RSI 2027 application supplement." name="description"/>
+  <meta content="Engineering and maker projects by Maxim Fenster. RSI 2027 application supplement." name="description"/>
   <title>
-   Maxim Fenster | RSI 2027 Research Portfolio
+   Maxim Fenster | RSI 2027 Maker Portfolio
   </title>
   <style>
    * { box-sizing: border-box; }
@@ -28,8 +28,8 @@ p { margin: 0 0 12px; }
 .nav { font-size: 14px; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .section { margin: 0 0 32px; scroll-margin-top: 16px; }
 .section-head p { margin-bottom: 19px; }
-.study, .project { margin: 0 0 28px; }
-.study + .study, .project + .project { border-top: 1px solid #ddd; padding-top: 22px; }
+.project { margin: 0 0 28px; }
+.project + .project { border-top: 1px solid #ddd; padding-top: 22px; }
 .kicker { color: #666; font-size: 13px; margin: 0 0 10px; }
 .question { font-style: italic; margin: 12px 0; }
 .detail p { margin-bottom: 10px; }
@@ -71,14 +71,6 @@ figure { margin: 20px 0; }
 @media (max-width: 490px) { .actuator-gallery { grid-template-columns: 1fr; } }
 @media print { .actuator-gallery .actuator-demo { display: none; } }
 
-.trim-notes { border: 1px solid #d5d5d5; border-radius: 3px; padding: 10px 13px; margin: 16px 0 0; font-size: 13px; }
-.trim-notes summary { cursor: pointer; font-weight: 600; color: #174b83; }
-.trim-notes p { margin: 9px 0 12px; }
-.trim-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
-.trim-grid figure { margin: 0; }
-.trim-grid img { display: block; width: 100%; aspect-ratio: 3/4; object-fit: contain; border: 1px solid #ddd; border-radius: 2px; margin-bottom: 4px; }
-.trim-grid figcaption { font-size: 12px; line-height: 1.35; }
-@media (max-width: 550px) { .trim-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
   </style>
  </head>
  <body>
@@ -88,7 +80,7 @@ figure { margin: 20px 0; }
      Maxim Fenster
     </h1>
     <p class="subtitle">
-     Research and engineering portfolio for my 2027 RSI application
+     Maker portfolio for my 2027 RSI application
     </p>
     <p class="intro">
      I am a junior at Los Altos High School. I am interested in spacecraft dynamics and robotics, particularly the mechanical design and control of systems operating under difficult real-world conditions.
@@ -105,9 +97,6 @@ figure { margin: 20px 0; }
      </p>
     </div>
     <nav aria-label="Portfolio navigation" class="nav">
-     <a href="#research">
-      Research
-     </a>
      <a href="#engineering">
       Engineering projects
      </a>
@@ -115,151 +104,6 @@ figure { margin: 20px 0; }
       Academic background
      </a>
     </nav>
-   </section>
-   <section aria-labelledby="research-heading" class="section" id="research">
-    <div class="section-head">
-     <h2 id="research-heading">
-      Research
-     </h2>
-    </div>
-    <article class="study">
-     <h3>
-      Aerodynamic reaction-wheel unloading in very low Earth orbit
-     </h3>
-     <div class="kicker">
-      2026 to present
-     </div>
-     <p>
-      My research looks at whether atmospheric drag in very low Earth orbit (VLEO) can be used to unload spacecraft reaction wheels. Moving the center of mass relative to the aerodynamic center of pressure produces a torque that can be used to reduce stored wheel momentum.
-     </p>
-     <div class="study-grid">
-      <div class="detail">
-       <p>
-        I wrote a Python simulation of spacecraft attitude and reaction-wheel dynamics, using NRLMSIS for atmospheric density and a feedback controller to command the position of the internal masses.
-       </p>
-      </div>
-      <div class="detail">
-       <p>
-        I ran simulations at different altitudes and controller gains to measure unloading time, pointing error and actuator requirements.
-       </p>
-      </div>
-     </div>
-     <div class="results">
-      <h4>
-       Simulation results
-      </h4>
-      <table aria-label="Selected simulation results">
-       <thead>
-        <tr>
-         <th>
-          Quantity
-         </th>
-         <th>
-          Result
-         </th>
-        </tr>
-       </thead>
-       <tbody>
-        <tr>
-         <td>
-          Time to sustained 90% unloading at 200 km
-         </td>
-         <td>
-          56.5 min
-         </td>
-        </tr>
-        <tr>
-         <td>
-          Time to sustained 90% unloading at 250 km
-         </td>
-         <td>
-          91.1 min
-         </td>
-        </tr>
-        <tr>
-         <td>
-          Peak pointing error at 200 km
-         </td>
-         <td>
-          0.0195&deg;
-         </td>
-        </tr>
-       </tbody>
-      </table>
-      <p class="note">
-       Full-attitude simulations with a momentum feedback gain of 1/480 s⁻&sup1;. Neither case met the actuator travel, speed or acceleration limits in the model. No hardware tests have been conducted.
-      </p>
-     </div>
-     <!-- Add original momentum-unloading plots, pointing-error plots, and captions here. -->
-     <div class="detail">
-      <p>
-       The required actuator motion was a problem in these simulations. I am now investigating the design of the mass-shifting mechanism itself.
-      </p>
-     </div>
-    </article>
-    <article class="study">
-     <h3>
-      TRIM (Torque-neutral Redistribution of Mass)
-     </h3>
-     <div class="kicker">
-      In development
-     </div>
-     <p>
-      I am designing a four-mass mechanism that moves the center of mass along two axes while minimizing changes to the inertia tensor and disturbances caused by moving parts. I want to find out whether this can perform better than two conventional linear actuators.
-     </p>
-     <div class="study-grid">
-      <div class="detail">
-       <p>
-        So far, I have derived relationships between the mass positions, center of mass and inertia tensor. I have also simulated mass trajectories and started working on a crank-and-slider transmission.
-       </p>
-      </div>
-      <div class="detail">
-       <p>
-        I am currently working out which inertia terms can be kept constant over the mechanism's range of motion and how to account for the mass of the transmission components.
-       </p>
-      </div>
-      <div class="detail">
-       <p>
-        I plan to build both mechanisms and measure the rotation they induce while following the same center-of-mass trajectories on a low-friction test surface. The design has not yet been tested on hardware.
-       </p>
-      </div>
-     </div>
-     <details class="trim-notes">
-      <summary>Optional: handwritten derivations (7 pages)</summary>
-      <p class="note">These are supplementary working notes for an idealized planar four-mass model. Reading the derivations is not necessary to understand the project. Select any thumbnail to view the original at full size.</p>
-      <div class="trim-grid">
-       <figure>
-        <a href="assets/trim/01-center-of-mass.webp"><img src="assets/trim/01-center-of-mass.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Center of mass and inertia"/></a>
-        <figcaption>Center of mass and inertia</figcaption>
-       </figure>
-       <figure>
-        <a href="assets/trim/02-inertia-tensor.webp"><img src="assets/trim/02-inertia-tensor.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Inertia tensor constraints"/></a>
-        <figcaption>Inertia tensor constraints</figcaption>
-       </figure>
-       <figure>
-        <a href="assets/trim/03-angular-momentum.webp"><img src="assets/trim/03-angular-momentum.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Internal angular momentum"/></a>
-        <figcaption>Internal angular momentum</figcaption>
-       </figure>
-       <figure>
-        <a href="assets/trim/04-kinematic-constraints.webp"><img src="assets/trim/04-kinematic-constraints.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Governing kinematic constraints"/></a>
-        <figcaption>Governing kinematic constraints</figcaption>
-       </figure>
-       <figure>
-        <a href="assets/trim/05-mass-trajectories.webp"><img src="assets/trim/05-mass-trajectories.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Derivation of mass trajectories"/></a>
-        <figcaption>Derivation of mass trajectories</figcaption>
-       </figure>
-       <figure>
-        <a href="assets/trim/06-analytical-solution.webp"><img src="assets/trim/06-analytical-solution.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Analytical solution"/></a>
-        <figcaption>Analytical solution</figcaption>
-       </figure>
-       <figure>
-        <a href="assets/trim/07-explicit-positions.webp"><img src="assets/trim/07-explicit-positions.webp" loading="lazy" width="1536" height="2048" alt="Handwritten notes: Explicit mass positions"/></a>
-        <figcaption>Explicit mass positions</figcaption>
-       </figure>
-      </div>
-     </details>
-     <!-- Add original mass-trajectory plots and preliminary CAD here. -->
-    </article>
    </section>
    <section aria-labelledby="engineering-heading" class="section" id="engineering">
     <div class="section-head">
